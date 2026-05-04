@@ -244,6 +244,28 @@ Here is a reference: \cite{CGRST2024}.
 
 Here is some math: $1 + 1 = 2$.
 
+\chapter{Package compatibility}
+
+\section{\texttt{mathtools}}
+
+The \texttt{mathtools} package will complain if loaded after \texttt{unicode-math}, which is required by the class. If you want this package, then a solution is to add the line
+\begin{verbatim}
+  \RequirePackage{mathtools}
+\end{verbatim}%
+before declaring the \texttt{documentclass}. If this is unpleasant for you, you can always edit the class files instead :)
+
+\section{\texttt{tikz} and \texttt{tikz-cd}}
+
+If you use \texttt{tikz} or \texttt{tikz-cd}, make sure also to include the line
+\begin{verbatim}
+  \usetikzlibrary{babel}
+\end{verbatim}%
+in your preamble, as \texttt{kthpq-thesis} loads \texttt{babel}, and there are compatibility issues between the packages otherwise.
+
+\section{Incompatibility between \texttt{biblatex} and \texttt{titlesec}}
+
+\texttt{kthpq-thesis} loads both \texttt{biblatex} and \texttt{titlesec}, and apparently there is some incompatibility between them. I haven't noticed any issues, but see the \texttt{biblatex} documentation for further information.
+
 \chapter{To do}
 
 \begin{enumerate}

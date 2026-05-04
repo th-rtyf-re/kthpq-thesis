@@ -27,6 +27,26 @@ Aside from the font files, the files of this package are marked
 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 See [`LICENSE`](LICENSE) for more details.
 
+Package compatibility
+---------------------
+
+### `mathtools`
+
+The `mathtools` package will complain if loaded after `unicode-math`, which is
+required by the class. If you want this package, then a solution is to add the
+line `\RequirePackage{mathtools}` before declaring the `documentclass`. If
+this is unpleasant for you, you can always edit the class files instead :)
+
+### `tikz` and `tikz-cd`
+
+If you use `tikz` or `tikz-cd`, make sure also to include the line
+`\usetikzlibrary{babel}` in your preamble, as `kthpq-thesis` loads `babel`, and
+there are compatibility issues between the packages otherwise.
+
+### Incompatibility between `biblatex` and `titlesec`
+
+`kthpq-thesis` loads both `biblatex` and `titlesec`, and apparently there is some incompatibility between them. I haven't noticed any issues, but see the `biblatex` documentation for further information.
+
 Details
 -------
 
@@ -34,13 +54,6 @@ Details
 
 The sample document [`sample.tex`](sample.tex) provides a mock-up of a thesis,
 as well as hints about the class's features.
-
-### mathtools
-
-The `mathtools` package will complain if loaded after `unicode-math`, which is
-required by the class. If you want this package, then a solution is to add the
-line `\RequirePackage{mathtools}` before declaring the `documentclass`. If
-this is unpleasant for you, you can always edit the class files instead :)
 
 ### List of features
 

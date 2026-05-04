@@ -98,7 +98,7 @@
 
 % ==== TITLES & SECTIONS ====
 
-\RequirePackage{titlesec}
+\RequirePackage[newparttoc]{titlesec}
 \setcounter{secnumdepth}{3} % Add numbers to subsubsections
 
 \titleformat{\part}
@@ -136,6 +136,10 @@
 % Vertical spacing in ToC
 \setlength{\cftbeforechapskip}{1ex}
 \setlength{\cftbeforesecskip}{0.5ex}
+\setlength{\cftbeforefigskip}{0.5ex}
+
+% Horizontal spacing for part
+\renewcommand\cftpartnumwidth{1.5em}
 
 % Font
 \def\tocfont{\sffamily}

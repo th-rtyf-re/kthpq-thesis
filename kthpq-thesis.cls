@@ -220,11 +220,15 @@
   \restoregeometry
 }
 
-\def\@copyrighttext{%
+\def\kthpq@copyrighttext{%
   All Rights Reserved. No part of this work may be reproduced in any form without the written permission of the copyright owner.\par
   Published articles have been reprinted with permission from their respective copyright holders.%
 }
-\newcommand{\copyrighttext}[1]{\def\@copyrighttext{#1}}
+\def\kthpq@trita{TRITA-ABC-DEF YYYY:XX}
+\def\kthpq@isbn{987-65-4321-012-8}
+\newcommand{\copyrighttext}[1]{\def\kthpq@copyrighttext{#1}}
+\newcommand{\trita}[1]{\def\kthpq@trita{#1}}
+\newcommand{\isbn}[1]{\def\kthpq@isbn{#1}}
 
 \newcommand{\makecopyright}{{% double brace to isolate typestting
   \thispagestyle{empty}
@@ -232,10 +236,10 @@
   \vspace*{\fill}\par% Fills the vertical space
   \fontsize{10pt}{10pt}\selectfont
   \textcopyright{} \@author~\the\year{}\par
-  \@copyrighttext\\
+  \kthpq@copyrighttext\\
   \vspace{5mm}
-  TRITA-ABC-DEF YYYY:XX\\
-  ISBN 987-65-4321-012-8\\
+  \kthpq@trita\\
+  ISBN \kthpq@isbn\\
   Printed by Universitetsservice US-AB, Sweden \the\year{}%
 }}
 

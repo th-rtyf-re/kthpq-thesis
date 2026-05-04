@@ -112,6 +112,7 @@ Provided commands:
     Remember that this is not the official copyright page, which will be
     provided by US-AB. If not set, then a general copyright disclaimer is
     provided.
+- `\trita` and `\isbn` set the TRITA series and ISBN, respectively.
 - `\addchap{<name>}` creates an unnumbered chapter named `<name>` and
     adds it to the table of contents (copied from KOMA-Script).
 - `\makecopyright` inserts a placeholder copyright page.

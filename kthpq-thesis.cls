@@ -203,15 +203,15 @@
   \newgeometry{top=30mm,bottom=30mm,left=24mm,right=18mm}
   \begin{titlepage}
     \raggedright\sffamily%
-    \vspace*{25mm}%
-    \Huge\bfseries\@title\\
+    \vspace*{30mm}%
+    {\Huge\bfseries\@title}\\
     \ifx\@subtitle\@empty\relax
     \else%
-        \vspace{3mm}%
-        \mediumsf\fontsize{14pt}{15.68pt}\selectfont\@subtitle\\
+        \vspace{5mm}%
+        {\mediumsf\fontsize{14pt}{15.68pt}\selectfont\@subtitle}\\
     \fi
-    \vspace{8mm}
-    \normalsize\bfseries\expandafter\MakeUppercase\expandafter\@author\\
+    \vspace{10mm}
+    {\normalsize\bfseries\expandafter\MakeUppercase\expandafter\@author}\\
     \vspace{20mm}
     \fontsize{10pt}{10pt}\selectfont\mdseries
     Academic Dissertation which, with due permission of the KTH Royal Institute of Technology, is submitted for public defense for the Degree of Doctor of Philosophy at a Future Time in a Future Place.\\

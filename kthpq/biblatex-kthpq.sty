@@ -135,8 +135,7 @@
   \setkeys{kthpq@papertitlepage}{#1}
   \phantomsection
   \paper@tab% before stepping counter for better positioning
-  \stepcounter{paper}
-  \addcontentsline{toc}{chapter}{\protect\numberline{\thepaper}\texorpdfstring{\papertitle{#2}}{\thepaper#2}}%
+  \refstepcounter{paper}
   \@papertitlepage{#2}
   \renewcommand{\thechapter}{\thepaper}
   \markboth{}{}% Reset header
@@ -155,56 +154,93 @@
 
 % Inner formatting of the paper cover page
 \DeclareCiteCommand{\@papertitlepage}
+{%
+  \undef\kthpq@authorlist%
+  \pagetrackerfalse%
+  \citetrackerfalse%
+  \defcounter{maxnames}{99}%
+  \raggedright%
+}
+{%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thepaper}\strfield{labeltitle}}%
+  \par\vspace*{5mm}
+  {\Huge\noindent\sffamily\bfseries \papername\ \thepaper\par}
+  \vspace{10mm}
+  {\Large\noindent\sffamily\bfseries\printfield{labeltitle}\par}
+  \vspace{10mm}
+  \ifnameundef{author}%
+     {}%
+     {\indexnames[getname][1-99]{author}}%
+  {\sffamily\MakeUppercase{\kthpq@authorlist}\par}
+  \vspace{10mm}
+  \ifentrytype{article}{%
+    In \usebibmacro{tryfjournal},
+  }{}%
+  \ifentrytype{inbook}{%
+    In \printfield{booktitle},
+  }{}%
+  \ifentrytype{incollection}{%
+    In \printfield{booktitle},
+  }{}%
+  \ifentrytype{inproceedings}{%
+    In \printfield{booktitle},
+  }{}%
+  \ifentrytype{misc}{%
+    \@misctext\ifx\@misctext\empty\else, \fi%
+  }{}%
+  \printfield{year}.%
+  % \printfield[eprint:arxiv]{eprint}% maybe?
+}
+{}
+{}
+
+% expand author list: https://tex.stackexchange.com/a/60633/216213
+\newcommand*{\kthpq@authorlist}{}
+\DeclareIndexNameFormat{getname}{%
+  \def\addcomma{,}%
+  \def\space{ }%
+  \ifnumgreater{\value{listcount}}{\value{liststart}}
   {%
-    \pagetrackerfalse%
-    \citetrackerfalse%
-    \defcounter{maxnames}{99}%
-    \raggedright%
+    \ifnumless{\value{listcount}}{\value{liststop}}
+    {\xappto{\kthpq@authorlist}{\addcomma\space}}
+    {%
+      \ifnumgreater{\value{liststop}}{2}
+      {\xappto{\kthpq@authorlist}{\finalandcomma}}
+      {}%
+      \xappto{\kthpq@authorlist}{\space\bibxstring{and}\space}%
+    }%
   }
-  {%
-    \par\vspace*{5mm}
-    {\Huge\noindent\sffamily\bfseries \papername\ \thepaper\par}
-    \vspace{10mm}
-    {\Large\noindent\sffamily\bfseries\printfield{labeltitle}\par}
-    \vspace{10mm}
-    {\uppersf\printnames{author}\par}
-    \vspace{10mm}
-    \ifentrytype{article}{%
-      In \usebibmacro{tryfjournal},
-    }{}%
-    \ifentrytype{inbook}{%
-      In \printfield{booktitle},
-    }{}%
-    \ifentrytype{incollection}{%
-      In \printfield{booktitle},
-    }{}%
-    \ifentrytype{inproceedings}{%
-      In \printfield{booktitle},
-    }{}%
-    \ifentrytype{misc}{%
-      \@misctext\ifx\@misctext\empty\else, \fi%
-    }{}%
-    \printfield{year}.%
-    % \printfield[eprint:arxiv]{eprint}% maybe?
-  }
-  {}
-  {}
+  {}%
+  \nameparts{#1}%
+  \ifblank{\namepartgiveni}
+    {}
+    {%
+      \ifgiveninits
+      {\xappto{\kthpq@authorlist}{\namepartgiveni}}
+      {\xappto{\kthpq@authorlist}{\namepartgiven}}%
+    }%
+    \ifblank{\namepartprefix}
+    {\xappto{\kthpq@authorlist}{\namepartfamily}}
+    {\xappto{\kthpq@authorlist}{\namepartprefix\space\namepartfamily}%
+  }%
+}
 % ---- end paper title page ----
 
 % Usage: \papertitle{<ref>}
-\DeclareCiteCommand{\papertitle}{}{\printfield{labeltitle}}{}{}
+\DeclareCiteCommand{\papertitle}{}{\strfield{labeltitle}}{}{}
+\DeclareFieldFormat{uppercase}{\MakeUppercase{#1}}
 
 % Usage: \paperchapter[<short title>]{<ref>}
 \newcommand\paperchapter[2][\@nil]{%
   \ifx#1\@nil
-    \@paperchapter{\papername\ \thepaper.\ \papertitle{#2}}{\papertitle{#2}}%
+    \@paperchapter{\citefield{#2}[uppercase]{labeltitle}}{\citefield{#2}{labeltitle}}%
   \else
-    \@paperchapter{\papername\ \thepaper.\ #1}{\papertitle{#2}}%
+    \@paperchapter{\MakeUppercase{#1}}{\citefield{#2}{labeltitle}}%
   \fi%
 }
 
 \def\@paperchapter#1#2{%
-  \markboth{\uppersf#1}{}%
+  \markboth{\sffamily\MakeUppercase{\papername\ \thepaper.} #1}{}%
   \chapter*{#2}%
-  \renewcommand{\thesection}{\arabic{section}}%
+  \stepcounter{chapter}
 }
